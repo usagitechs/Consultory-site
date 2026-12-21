@@ -1,8 +1,11 @@
 /**
  * Contact form: validation + submit wiring.
- * Validation rules mirror the Go backend (see contactForm section of AGENTS notes):
- * name required 2–100, email required (regex) max 254, message required 10–2000,
- * token required max 2048, company max 100, service max 50.
+ * Production sends through EmailJS (`@emailjs/browser`) straight from the browser; there is no backend.
+ * The 'api' provider is a legacy fallback for the retired contact-api (Go Lambda), used only when the
+ * EmailJS variables are missing.
+ * Validation rules (originally mirrored from that backend): name required 2–100, email required (regex)
+ * max 254, message required 10–2000, company max 100, service max 50. The Turnstile token
+ * (required, max 2048) is only checked in 'api' mode.
  *
  * `validate*` functions are pure so they can be unit tested without a DOM.
  * All DOM wiring is guarded behind `if (!form) return` so importing this module
