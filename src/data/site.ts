@@ -19,6 +19,6 @@ export const site = {
   founded: 2026,
 };
 
-/** 'emailjs' when the three EmailJS vars are set, otherwise the contact API (Lambda). */
+/** 'emailjs' (production) when the three EmailJS vars are set; otherwise the legacy contact API fallback, whose original Lambda is no longer deployed. */
 export const contactProvider: 'emailjs' | 'api' =
   site.emailjs.publicKey && site.emailjs.serviceId && site.emailjs.templateId ? 'emailjs' : 'api';

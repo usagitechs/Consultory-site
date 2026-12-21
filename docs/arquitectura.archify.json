@@ -31,13 +31,10 @@
         "label": "Formulario de contacto",
         "focus": [
           "visitante",
-          "apigw",
-          "lambda",
-          "turnstile",
-          "ses",
+          "emailjs",
           "inbox"
         ],
-        "note": "Camino real del formulario. Hoy no funciona: la cuenta de AWS está deshabilitada."
+        "note": "El navegador envía por EmailJS (@emailjs/browser); no hay backend propio."
       }
     ]
   },
@@ -118,74 +115,31 @@
       "tag": "CNAME"
     },
     {
-      "id": "apigw",
-      "type": "cloud",
-      "label": "API Gateway",
-      "sublabel": "api.usagiteks.com",
+      "id": "emailjs",
+      "type": "external",
+      "label": "EmailJS",
+      "sublabel": "api.emailjs.com · plantilla",
       "pos": [
-        250,
+        400,
         330
       ],
       "size": [
-        150,
+        170,
         64
       ],
-      "tag": "caído"
-    },
-    {
-      "id": "lambda",
-      "type": "backend",
-      "label": "contact-api",
-      "sublabel": "Lambda Go · ARM64",
-      "pos": [
-        520,
-        330
-      ],
-      "size": [
-        150,
-        64
-      ]
-    },
-    {
-      "id": "ses",
-      "type": "cloud",
-      "label": "Amazon SES",
-      "sublabel": "SendEmail",
-      "pos": [
-        770,
-        330
-      ],
-      "size": [
-        150,
-        64
-      ]
+      "tag": "sin backend"
     },
     {
       "id": "inbox",
       "type": "external",
       "label": "usagiteks@gmail.com",
-      "sublabel": "bandeja del equipo",
+      "sublabel": "bandeja del equipo + copias",
       "pos": [
-        1020,
+        770,
         330
       ],
       "size": [
         180,
-        64
-      ]
-    },
-    {
-      "id": "turnstile",
-      "type": "security",
-      "label": "Cloudflare Turnstile",
-      "sublabel": "siteverify",
-      "brand": "cloudflare",
-      "pos": [
-        520,
-        470
-      ],
-      "size": [
-        170,
         64
       ]
     }
@@ -199,16 +153,6 @@
         "ci",
         "deploy",
         "pages"
-      ]
-    },
-    {
-      "kind": "region",
-      "label": "AWS us-east-1 · cuenta deshabilitada",
-      "wraps": [
-        "apigw",
-        "lambda",
-        "ses",
-        "turnstile"
       ]
     }
   ],
@@ -244,45 +188,19 @@
       "variant": "emphasis"
     },
     {
-      "id": "post-contact",
+      "id": "send-emailjs",
       "from": "visitante",
-      "to": "apigw",
-      "label": "POST /contact + token",
-      "variant": "dashed",
+      "to": "emailjs",
+      "label": "emailjs.send() · HTTPS",
+      "variant": "emphasis",
       "fromSide": "bottom",
-      "toSide": "left",
-      "via": [
-        [
-          115,
-          362
-        ]
-      ]
-    },
-    {
-      "id": "invoke",
-      "from": "apigw",
-      "to": "lambda",
-      "label": "invoke"
-    },
-    {
-      "id": "verify",
-      "from": "lambda",
-      "to": "turnstile",
-      "label": "verifica token",
-      "variant": "security",
-      "fromSide": "bottom",
-      "toSide": "top"
-    },
-    {
-      "id": "send",
-      "from": "lambda",
-      "to": "ses",
-      "label": "email"
+      "toSide": "left"
     },
     {
       "id": "deliver",
-      "from": "ses",
-      "to": "inbox"
+      "from": "emailjs",
+      "to": "inbox",
+      "label": "email"
     }
   ],
   "cards": [
@@ -306,11 +224,11 @@
     },
     {
       "dot": "amber",
-      "title": "Contacto (hoy)",
+      "title": "Contacto",
       "items": [
-        "api.usagiteks.com apunta a un API Gateway que ya no existe",
-        "El sitio muestra el email como alternativa si el envío falla",
-        "Decisión pendiente: reactivar AWS o mover a Cloudflare Workers"
+        "EmailJS (@emailjs/browser) envía desde el navegador, sin backend propio",
+        "Anti-spam: campo honeypot + blockHeadless del SDK",
+        "Si el envío falla, el sitio muestra el email como alternativa"
       ]
     }
   ]

@@ -15,14 +15,14 @@ Producción: <https://usagiteks.com> · `/en/` · `/pt/` (GitHub Pages, dominio 
 | SEO | Una URL por idioma con `hreflang`, canonical, Open Graph, sitemap (`@astrojs/sitemap`) y página 404 propia |
 | Seguridad | CSP por `<meta>` (Pages no permite headers), scripts inline por hash, `referrer` estricto, variables de entorno tipadas con `astro:env` |
 | Tests | [Vitest](https://vitest.dev) 4 + jsdom |
-| Anti-spam | Cloudflare Turnstile |
-| Backend del formulario | `POST https://api.usagiteks.com/contact` (repo privado `usagitechs/contact-api`, Go + AWS Lambda). Configurable con `PUBLIC_CONTACT_API` |
+| Anti-spam | Campo honeypot + `blockHeadless` del SDK de EmailJS. Cloudflare Turnstile solo se carga en el modo API de respaldo |
+| Formulario | [EmailJS](https://www.emailjs.com) (`@emailjs/browser`) desde el navegador, sin backend propio. Ver [Formulario de contacto](#formulario-de-contacto) |
 | Paquetes | pnpm con lockfile congelado, scripts de instalación bloqueados y cuarentena de 24 h para versiones nuevas |
 | CI/CD | GitHub Actions → GitHub Pages, actions pineadas por SHA, Dependabot semanal |
 
 ## Arquitectura
 
-Diagrama interactivo en [`docs/arquitectura.html`](docs/arquitectura.html) (fuente: `docs/arquitectura.archify.json`, generado con Archify): entrega continua, sitio estático y camino del formulario de contacto.
+Diagrama interactivo en [`docs/arquitectura.html`](docs/arquitectura.html) (fuente: `docs/arquitectura.archify.json`, generado con Archify): entrega continua, sitio estático y camino del formulario de contacto por EmailJS.
 
 ## Desarrollo
 
@@ -41,10 +41,10 @@ Por qué pnpm: `node_modules` estricto (sin dependencias fantasma), ningún paqu
 ## Estructura
 
 ```
-astro.config.mjs            site, i18n (es por defecto sin prefijo; /en/, /pt/), sitemap
+astro.config.ts             site, i18n (es por defecto sin prefijo; /en/, /pt/), sitemap
 src/pages/                  index.astro, en/index.astro, pt/index.astro → <Landing lang=... />
 src/components/Landing.astro  Orden de secciones
-src/layouts/Base.astro      <head> (meta por idioma, hreflang, OG, fuentes), bootstrap del tema, Turnstile, header y footer
+src/layouts/Base.astro      <head> (meta por idioma, hreflang, OG, fuentes), bootstrap del tema, CSP, header y footer
 src/components/             Header, Hero, StackStrip, Services, Process, About, Contact, Footer
 src/i18n/                   config.ts (locales), utils.ts (rutas), sections/*.ts (textos)
 src/data/                   site.ts (contacto, stack), founders.ts (perfiles)
@@ -66,13 +66,13 @@ Cada sección tiene su diccionario en `src/i18n/sections/`. Agregá la clave en 
 
 ## Formulario de contacto
 
-Dos proveedores, elegidos en build según las variables de entorno (ver `.env.example`):
+En producción el formulario envía por **EmailJS** (`@emailjs/browser`) directamente desde el navegador: no hay backend propio. El código conserva un segundo proveedor de respaldo y elige en build según las variables de entorno (ver `.env.example`):
 
 | Proveedor | Cuándo | Cómo |
 |---|---|---|
-| **EmailJS** | Si `PUBLIC_EMAILJS_PUBLIC_KEY`, `PUBLIC_EMAILJS_SERVICE_ID` y `PUBLIC_EMAILJS_TEMPLATE_ID` están seteadas | El navegador envía por EmailJS; sin backend. Anti-spam: honeypot + rate limit del SDK. En Actions salen de las *repository variables* `EMAILJS_*` |
-| **API** | Si falta alguna | `POST` al endpoint de `contact-api` con token de Turnstile verificado en el servidor |
+| **EmailJS** (en uso) | Si `PUBLIC_EMAILJS_PUBLIC_KEY`, `PUBLIC_EMAILJS_SERVICE_ID` y `PUBLIC_EMAILJS_TEMPLATE_ID` están seteadas | El navegador envía por EmailJS; sin backend. Anti-spam: honeypot + `blockHeadless` del SDK. En Actions salen de las *repository variables* `EMAILJS_*` |
+| **API** (respaldo, fuera de servicio) | Si falta alguna | `POST` a `PUBLIC_CONTACT_API` con token de Turnstile verificado en el servidor. El endpoint original (`api.usagiteks.com`, repo privado `usagitechs/contact-api`, Go + AWS Lambda) ya no está desplegado: este modo no envía nada hasta que exista un backend nuevo |
 
 La plantilla de EmailJS recibe `name`, `email`, `company`, `service`, `message`, `lang`, `page` y `time`.
 
-La validación del front replica las reglas del backend: nombre 2–100, email válido hasta 254, mensaje 10–2000, empresa hasta 100, servicio hasta 50, token de Turnstile obligatorio. Si el envío falla, el sitio muestra el email de contacto como alternativa.
+Validación en el navegador: nombre 2–100, email válido hasta 254, mensaje 10–2000, empresa hasta 100, servicio hasta 50. El token de Turnstile solo se exige en el modo API. Si el envío falla, el sitio muestra el email de contacto como alternativa.
