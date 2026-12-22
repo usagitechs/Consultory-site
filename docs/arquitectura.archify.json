@@ -2,7 +2,7 @@
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
-    "title": "usagiteks.com — arquitectura",
+    "title": "usagitech.com — arquitectura",
     "output": "arquitectura.html",
     "quality_profile": "showcase",
     "views": [
@@ -102,7 +102,7 @@
       "id": "pages",
       "type": "cloud",
       "label": "GitHub Pages",
-      "sublabel": "usagiteks.com · HTTPS",
+      "sublabel": "usagitech.com · HTTPS",
       "brand": "github",
       "pos": [
         770,

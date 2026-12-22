@@ -29,10 +29,10 @@ describe('i18n dictionaries', () => {
 
 describe('i18n routing helpers', () => {
   it('detects the language from the first path segment', () => {
-    expect(getLangFromUrl(new URL('https://usagiteks.com/'))).toBe('es');
-    expect(getLangFromUrl(new URL('https://usagiteks.com/en/'))).toBe('en');
-    expect(getLangFromUrl(new URL('https://usagiteks.com/pt'))).toBe('pt');
-    expect(getLangFromUrl(new URL('https://usagiteks.com/xx/'))).toBe('es');
+    expect(getLangFromUrl(new URL('https://usagitech.com/'))).toBe('es');
+    expect(getLangFromUrl(new URL('https://usagitech.com/en/'))).toBe('en');
+    expect(getLangFromUrl(new URL('https://usagitech.com/pt'))).toBe('pt');
+    expect(getLangFromUrl(new URL('https://usagitech.com/xx/'))).toBe('es');
   });
 
   it('builds localized paths with the default locale at the root', () => {
