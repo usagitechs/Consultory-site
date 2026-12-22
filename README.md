@@ -1,8 +1,8 @@
-# usagiteks.com
+# usagitech.com
 
-Sitio corporativo de **usagiteks**, consultora IT especializada en DevOps, arquitectura cloud multi-proveedor (AWS, Azure, GCP, OCI) y desarrollo de software. Sitio estático trilingüe (español, inglés, portugués) con tema claro/oscuro.
+Sitio corporativo de **usagitech**, consultora IT especializada en DevOps, arquitectura cloud multi-proveedor (AWS, Azure, GCP, OCI) y desarrollo de software. Sitio estático trilingüe (español, inglés, portugués) con tema claro/oscuro.
 
-Producción: <https://usagiteks.com> · `/en/` · `/pt/` (GitHub Pages, dominio propio).
+Producción: <https://usagitech.com> · `/en/` · `/pt/` (GitHub Pages, dominio propio).
 
 ## Stack
 
@@ -71,7 +71,7 @@ En producción el formulario envía por **EmailJS** (`@emailjs/browser`) directa
 | Proveedor | Cuándo | Cómo |
 |---|---|---|
 | **EmailJS** (en uso) | Si `PUBLIC_EMAILJS_PUBLIC_KEY`, `PUBLIC_EMAILJS_SERVICE_ID` y `PUBLIC_EMAILJS_TEMPLATE_ID` están seteadas | El navegador envía por EmailJS; sin backend. Anti-spam: honeypot + `blockHeadless` del SDK. En Actions salen de las *repository variables* `EMAILJS_*` |
-| **API** (respaldo, fuera de servicio) | Si falta alguna | `POST` a `PUBLIC_CONTACT_API` con token de Turnstile verificado en el servidor. El endpoint original (`api.usagiteks.com`, repo privado `usagitechs/contact-api`, Go + AWS Lambda) ya no está desplegado: este modo no envía nada hasta que exista un backend nuevo |
+| **API** (respaldo, fuera de servicio) | Si falta alguna | `POST` a `PUBLIC_CONTACT_API` con token de Turnstile verificado en el servidor. El endpoint original (`api.usagitech.com`, repo privado `usagitechs/contact-api`, Go + AWS Lambda) ya no está desplegado: este modo no envía nada hasta que exista un backend nuevo |
 
 La plantilla de EmailJS recibe `name`, `email`, `company`, `service`, `message`, `lang`, `page` y `time`.
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://usagiteks.com/sitemap-index.xml
+Sitemap: https://usagitech.com/sitemap-index.xml

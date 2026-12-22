@@ -1,5 +1,5 @@
 /** Theme toggle. The initial theme is applied by an inline script in Base.astro before first paint. */
-const STORAGE_KEY = 'usagiteks-theme';
+const STORAGE_KEY = 'usagitech-theme';
 type Theme = 'dark' | 'light';
 
 function current(): Theme {
